@@ -63,6 +63,17 @@ export default function Home() {
           <p className="mt-2 text-sm text-gray-600">
             Paste a URL, pick a model, and get a concise Chinese or English summary.
           </p>
+          <div className="mt-4">
+            <a 
+              href="https://youtube-video-summarizer-qa.vercel.app/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition-colors"
+            >
+              <span>📺</span>
+              <span>Summarize YouTube Videos</span>
+            </a>
+          </div>
         </div>
         <form onSubmit={handleSubmit} className="mb-8">
           <input
