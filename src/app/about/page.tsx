@@ -20,7 +20,7 @@ export default function AboutPage() {
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-gray-900">About</h1>
             <p className="mt-4 text-gray-700">
-              Lauren&apos;s URL Summarizer is a simple tool for turning long webpages into concise Chinese
+              Lauren&apos;s URL Summarizer is a simple tool for turning long webpages or text into concise Chinese/English
               summaries. It extracts the main article content and lets you choose which Large Language
               Model (LLM) to use for the summary.
             </p>

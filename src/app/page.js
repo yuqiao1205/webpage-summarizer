@@ -1,17 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import { summarizeUrl } from '../../lib/action';
+import { summarizeUrl, summarizeText } from '../../lib/action';
 import { DEFAULT_LLM_MODEL, getClientModelOptions } from '../../lib/llmModels';
 
 export default function Home() {
   const [url, setUrl] = useState('');
+  const [text, setText] = useState('');
   const [summary, setSummary] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [model, setModel] = useState(DEFAULT_LLM_MODEL);
   const [language, setLanguage] = useState('zh');
   const [copyStatus, setCopyStatus] = useState('');
+  const [activeTab, setActiveTab] = useState('url'); // 'url' or 'text'
 
   const modelOptions = getClientModelOptions();
 
@@ -21,8 +23,25 @@ export default function Home() {
     setError('');
     setSummary('');
     setCopyStatus('');
+    
     try {
-      const result = await summarizeUrl(url, model, language);
+      let result;
+      if (activeTab === 'url') {
+        if (!url.trim()) {
+          setError('Please enter a URL');
+          setLoading(false);
+          return;
+        }
+        result = await summarizeUrl(url, model, language);
+      } else {
+        if (!text.trim()) {
+          setError('Please enter some text to summarize');
+          setLoading(false);
+          return;
+        }
+        result = await summarizeText(text, model, language);
+      }
+      
       if (result.error) {
         setError(result.error);
       } else {
@@ -59,9 +78,9 @@ export default function Home() {
     <div className="min-h-[calc(100vh-72px)] bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
       <div className="bg-white p-10 rounded-xl shadow-lg w-full max-w-3xl">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900">Summarize webpages with one click</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-gray-900">Summarize webpages or text with one click</h1>
           <p className="mt-2 text-sm text-gray-600">
-            Paste a URL, pick a model, and get a concise Chinese or English summary.
+            Paste a URL or text, pick a model, and get a concise Chinese or English summary.
           </p>
           <div className="mt-4">
             <a 
@@ -75,15 +94,53 @@ export default function Home() {
             </a>
           </div>
         </div>
+        
+        {/* Tab Navigation */}
+        <div className="mb-6 border-b border-gray-200">
+          <nav className="-mb-px flex space-x-8">
+            <button
+              onClick={() => setActiveTab('url')}
+              className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
+                activeTab === 'url'
+                  ? 'border-indigo-500 text-indigo-600'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              Enter URL
+            </button>
+            <button
+              onClick={() => setActiveTab('text')}
+              className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
+                activeTab === 'text'
+                  ? 'border-indigo-500 text-indigo-600'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              Paste Text
+            </button>
+          </nav>
+        </div>
+        
         <form onSubmit={handleSubmit} className="mb-8">
-          <input
-            type="url"
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            placeholder="Enter URL to summarize"
-            className="w-full p-3 border border-gray-300 rounded-md mb-4"
-            required
-          />
+          {activeTab === 'url' ? (
+            <input
+              type="url"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="Enter URL to summarize"
+              className="w-full p-3 border border-gray-300 rounded-md mb-4"
+              required
+            />
+          ) : (
+            <textarea
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Paste text to summarize (minimum 100 characters)"
+              className="w-full p-3 border border-gray-300 rounded-md mb-4 min-h-[120px]"
+              rows={6}
+              required
+            />
+          )}
 
           <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="llm-model">
             Summary model
