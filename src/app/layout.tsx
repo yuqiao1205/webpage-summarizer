@@ -31,7 +31,7 @@ export default function RootLayout({
         <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/80 backdrop-blur">
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
             <Link href="/" className="text-base font-semibold text-gray-900">
-              Lauren&apos;s URL Summarizer
+              Lauren&apos;s SnapSummary
             </Link>
             <nav className="flex items-center gap-4 text-sm">
               <Link href="/about" className="text-gray-700 hover:text-gray-900">
@@ -44,7 +44,7 @@ export default function RootLayout({
 
         <footer className="border-t border-gray-200 bg-white">
           <div className="mx-auto max-w-5xl px-4 py-6 text-sm text-gray-600">
-            © {new Date().getFullYear()} Lauren&apos;s URL Summarizer
+            © {new Date().getFullYear()} Lauren&apos;s SnapSummary
           </div>
         </footer>
       </body>
